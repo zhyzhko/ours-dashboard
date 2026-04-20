@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ours — our space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/lucide-static@latest/font/lucide.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    :root {
+      --cream-50:  #fdfaf5;
+      --cream-100: #fbf6ee;
+      --cream-200: #f5ece0;
+      --cream-300: #e9d8c4;
+      --terra-50:  #fdf5ef;
+      --terra-100: #f7e3d0;
+      --terra-200: #ecc4a0;
+      --terra-300: #d9956a;
+      --terra-400: #c47a52;
+      --rose-50:   #fdf2f4;
+      --rose-100:  #fce4e9;
+      --rose-200:  #f7bfc8;
+      --rose-300:  #e8879a;
+      --n-50:  #fafafa;
+      --n-100: #f4f4f4;
+      --n-200: #e8e8e8;
+      --n-300: #c8c8c8;
+      --n-400: #9a9a9a;
+      --n-500: #717171;
+      --n-700: #3a3a3a;
+      --n-800: #1e1e1e;
+      --accent: #C47A52;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-xl: 0 20px 48px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.06);
+      --font-display: 'Lora', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--cream-100);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      color: var(--n-800);
+    }
+
+    ::-webkit-scrollbar { display: none; }
+    input:focus { outline: none; }
+    button { cursor: pointer; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.55; transform: scale(1.25); }
+    }
+    @keyframes float-heart {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-5px); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Layout ── */
+    .app { min-height: 100vh; background: var(--cream-100); }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,246,238,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-300);
+      padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 600; font-style: italic;
+      color: var(--n-800); letter-spacing: -0.01em;
+      padding: 14px 0;
+    }
+    .nav-tabs { display: flex; gap: 4px; padding: 10px 0; }
+    .nav-tab {
+      font-family: var(--font-body); font-size: 14px;
+      border: none; border-radius: 999px; padding: 6px 14px;
+      transition: all 0.15s; background: transparent; color: var(--n-400); font-weight: 400;
+    }
+    .nav-tab.active {
+      background: var(--cream-200); color: var(--n-800); font-weight: 600;
+    }
+
+    /* ── Main ── */
+    .main { max-width: 480px; margin: 0 auto; padding: 24px 20px 48px; animation: fade-in 0.3s ease; }
+
+    /* ── Greeting ── */
+    .greeting { margin-bottom: 28px; }
+    .greeting-title { font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+    .greeting-date  { font-size: 13px; color: var(--n-400); margin-top: 3px; }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff; border-radius: 20px;
+      box-shadow: var(--shadow-md); margin-bottom: 20px;
+    }
+    .card--terra {
+      background: var(--terra-50); border: 1px solid var(--terra-100);
+      box-shadow: var(--shadow-sm);
+    }
+    .card-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--n-400); margin-bottom: 14px;
+    }
+    .card-label--terra { color: var(--terra-400); }
+
+    /* ── Distance Card ── */
+    .dist-card { padding: 28px 24px 24px; }
+    .dist-svg { width: 100%; height: auto; overflow: visible; }
+    .dist-cities {
+      display: flex; justify-content: space-between; margin-top: -6px;
+    }
+    .dist-city { text-align: center; width: 80px; }
+    .dist-city-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+    .dist-city-who  { font-size: 12px; color: var(--n-400); margin-top: 1px; }
+    .dist-mid { text-align: center; flex: 1; }
+    .dist-num {
+      font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .dist-unit { font-size: 13px; font-weight: 400; color: var(--n-400); margin-left: 3px; }
+    .dist-km   { font-size: 12px; color: var(--n-400); }
+    .dist-times {
+      display: flex; justify-content: space-between; margin-top: 20px;
+      padding-top: 16px; border-top: 1px solid var(--cream-300);
+    }
+    .local-time { }
+    .local-time.right { text-align: right; }
+    .local-who  { font-size: 11px; color: var(--n-400); font-weight: 500; margin-bottom: 3px; }
+    .local-clock {
+      font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .dist-divider { width: 1px; background: var(--cream-300); }
+
+    /* ── Countdown Card ── */
+    .cd-card { padding: 24px; }
+    .cd-inner { display: flex; align-items: center; gap: 20px; }
+    .cd-info   { flex: 1; }
+    .cd-event-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
+    .cd-date-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .cd-date-icon { font-size: 13px; color: var(--n-400); }
+    .cd-date-text { font-size: 13px; color: var(--n-500); }
+    .cd-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--terra-100); border-radius: 999px; padding: 4px 12px;
+    }
+    .cd-pill-icon { font-size: 12px; color: var(--accent); }
+    .cd-pill-text { font-size: 12px; font-weight: 500; color: var(--accent); }
+
+    /* ── Todo Card ── */
+    .todo-card { padding: 24px; margin-bottom: 32px; }
+    .todo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .todo-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+    .todo-badge {
+      background: var(--cream-100); border-radius: 999px; padding: 4px 12px;
+      font-size: 12px; font-weight: 600; color: var(--n-500); border: none;
+    }
+    .todo-section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--n-300); margin: 16px 0 8px;
+    }
+    .todo-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 8px; border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .todo-item:hover { background: var(--cream-100); }
+    .todo-item:hover .todo-delete { opacity: 1; }
+    .todo-check {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+      border: 1.5px solid var(--n-300); background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .todo-check.checked {
+      border-color: var(--accent); background: var(--accent);
+    }
+    .todo-text {
+      flex: 1; font-size: 15px; color: var(--n-800); line-height: 1.4; transition: all 0.15s;
+    }
+    .todo-text.done { color: var(--n-400); text-decoration: line-through; }
+    .todo-meta { display: flex; align-items: center; gap: 8px; }
+    .who-badge {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700;
+    }
+    .todo-delete {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: transparent; border: none; color: var(--n-300);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; transition: color 0.15s;
+    }
+    .todo-delete:hover { color: #e53e3e; }
+    .todo-add-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--cream-300);
+    }
+    .todo-input-wrap {
+      flex: 1; display: flex; align-items: center; gap: 10px;
+      background: var(--cream-100); border-radius: 12px;
+      padding: 10px 14px; border: 1.5px solid transparent; transition: border-color 0.15s;
+    }
+    .todo-input-wrap:focus-within { border-color: var(--terra-300); }
+    .todo-input {
+      flex: 1; border: none; background: transparent;
+      font-family: var(--font-body); font-size: 14px; color: var(--n-800);
+    }
+    .todo-add-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); flex-shrink: 0; transition: all 0.15s;
+    }
+    .todo-add-btn:hover { filter: brightness(1.08); }
+
+    /* ── Restaurants Screen ── */
+    .restaurants-main { max-width: 480px; margin: 0 auto; animation: fade-in 0.3s ease; }
+    .restaurants-wrap { padding: 24px 20px 48px; }
+    .rest-header { margin-bottom: 28px; }
+    .rest-title { font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -0.02em; }
+    .rest-list { display: flex; flex-direction: column; gap: 12px; }
+    .rest-item {
+      background: #fff; border-radius: 16px; box-shadow: var(--shadow-sm);
+      padding: 18px 20px; display: flex; gap: 14px; align-items: center;
+    }
+    .rest-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .rest-name { font-size: 16px; font-weight: 600; }
+    .rest-cuisine { font-size: 13px; color: var(--n-400); margin-top: 1px; }
+    .rest-note { font-size: 12px; color: var(--n-500); margin-top: 4px; font-style: italic; }
+    .rest-add-btn {
+      width: 100%; margin-top: 20px; padding: 14px;
+      border-radius: 999px; border: 1.5px solid var(--terra-200);
+      background: transparent; font-family: var(--font-body);
+      font-size: 14px; font-weight: 500; color: var(--accent);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.15s;
+    }
+    .rest-add-btn:hover { background: var(--terra-50); }
+
+    /* ── Tweaks Panel ── */
+    .tweaks-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+      z-index: 200; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .tweaks-panel {
+      background: #fff; border-radius: 24px 24px 0 0; box-shadow: var(--shadow-xl);
+      padding: 24px 20px 36px; width: 100%; max-width: 480px; z-index: 999;
+      animation: fade-in 0.2s ease;
+    }
+    .tweaks-handle {
+      width: 36px; height: 4px; background: var(--n-200); border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+    .tweaks-title { font-family: var(--font-body); font-size: 13px; font-weight: 700; margin-bottom: 16px; letter-spacing: 0.02em; }
+    .tweaks-field { margin-bottom: 14px; }
+    .tweaks-label {
+      font-size: 11px; font-weight: 600; color: var(--n-400); margin-bottom: 4px;
+      text-transform: uppercase; letter-spacing: 0.05em; display: block;
+    }
+    .tweaks-input {
+      width: 100%; padding: 8px 12px; border-radius: 10px;
+      border: 1.5px solid var(--cream-300);
+      font-family: var(--font-body); font-size: 13px; color: var(--n-800);
+      background: var(--cream-50);
+    }
+    .tweaks-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--cream-200); border: none; font-size: 16px; color: var(--n-600);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tweaks-btn-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .tweaks-save-btn {
+      padding: 10px 24px; border-radius: 999px;
+      background: var(--accent); border: none; color: #fff;
+      font-family: var(--font-body); font-size: 14px; font-weight: 600;
+    }
+    .tweaks-save-btn:hover { filter: brightness(1.08); }
+
+    .settings-icon-btn {
+      padding: 8px; border-radius: 50%; border: none; background: transparent;
+      color: var(--n-400); font-size: 18px; transition: background 0.15s; display: flex;
+    }
+    .settings-icon-btn:hover { background: var(--cream-200); }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+// ─── Config defaults ────────────────────────────────────────────────────────
+const DEFAULTS = {
+  name1: "Alona",
+  name2: "Ivan",
+  city1: "Düsseldorf",
+  city2: "Cherkasy",
+  tz1: "Europe/Berlin",
+  tz2: "Europe/Kyiv",
+  distanceMiles: 1450,
+  countdownLabel: "Our meeting",
+  countdownDate: "2026-05-08",
+  accentColor: "#C47A52",
+};
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+function daysUntil(dateStr) {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const target = new Date(dateStr); target.setHours(0,0,0,0);
+  return Math.max(0, Math.round((target - now) / 86400000));
+}
+function getGreeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
+function formatDate() {
+  return new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+}
+
+// ─── LocalTime ──────────────────────────────────────────────────────────────
+function LocalTime({ name, tz, color, align = "left" }) {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const tick = () => setTime(
+      new Date().toLocaleTimeString("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true })
+    );
+    tick();
+    const id = setInterval(tick, 10000);
+    return () => clearInterval(id);
+  }, [tz]);
+  return (
+    <div className={`local-time ${align === "right" ? "right" : ""}`}>
+      <div className="local-who">{name}'s time</div>
+      <div className="local-clock" style={{ color }}>{time}</div>
+    </div>
+  );
+}
+
+// ─── Distance Card ──────────────────────────────────────────────────────────
+function DistanceCard({ cfg }) {
+  const { name1, name2, city1, city2, distanceMiles, accentColor, tz1, tz2 } = cfg;
+  const km = Math.round(distanceMiles * 1.609);
+
+  const W = 320, H = 120;
+  const x1 = 44, y1 = 72;
+  const x2 = W - 44, y2 = 72;
+  const cx = W / 2, cy = 18;
+
+  return (
+    <div className="card dist-card">
+      <div className="card-label">Between us</div>
+      <div style={{ position: "relative", width: "100%", overflow: "visible" }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="dist-svg">
+          <path d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} fill="none" stroke="#ecc4a0" strokeWidth="1.5" strokeDasharray="5 5" />
+          <path d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} fill="none" stroke={accentColor} strokeWidth="1.5" strokeOpacity="0.3" strokeLinecap="round" />
+          {/* dot 1 */}
+          <circle cx={x1} cy={y1} r="6" fill="#f7e3d0" stroke={accentColor} strokeWidth="2" />
+          <circle cx={x1} cy={y1} r="10" fill={accentColor} fillOpacity="0.12" style={{ animation: "pulse-dot 2.5s ease-in-out infinite" }} />
+          {/* dot 2 */}
+          <circle cx={x2} cy={y2} r="6" fill="#fce4e9" stroke="#e8879a" strokeWidth="2" />
+          <circle cx={x2} cy={y2} r="10" fill="#e8879a" fillOpacity="0.12" style={{ animation: "pulse-dot 2.5s ease-in-out infinite 0.8s" }} />
+          {/* heart */}
+          <g style={{ animation: "float-heart 3s ease-in-out infinite" }}>
+            <text x={cx} y={cy + 4} textAnchor="middle" fontSize="14" style={{ userSelect: "none" }}>♡</text>
+          </g>
+        </svg>
+        <div className="dist-cities">
+          <div className="dist-city">
+            <div className="dist-city-name">{city1}</div>
+            <div className="dist-city-who">{name1}</div>
+          </div>
+          <div className="dist-mid">
+            <div className="dist-num">{km.toLocaleString()}<span className="dist-unit">km</span></div>
+            <div className="dist-km">apart</div>
+          </div>
+          <div className="dist-city" style={{ textAlign: "right" }}>
+            <div className="dist-city-name">{city2}</div>
+            <div className="dist-city-who">{name2}</div>
+          </div>
+        </div>
+      </div>
+      <div className="dist-times">
+        <LocalTime name={name1} tz={tz1} color={accentColor} />
+        <div className="dist-divider" />
+        <LocalTime name={name2} tz={tz2} color="#e8879a" align="right" />
+      </div>
+    </div>
+  );
+}
+
+// ─── Countdown Card ─────────────────────────────────────────────────────────
+function CountdownCard({ cfg }) {
+  const { countdownDate, countdownLabel, accentColor } = cfg;
+  const days = daysUntil(countdownDate);
+  const formatted = new Date(countdownDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  const r = 44, svgCx = 56, svgCy = 56;
+  const circ = 2 * Math.PI * r;
+  const progress = Math.max(0, Math.min(1, 1 - days / 365));
+  const dash = circ * progress;
+  const gap = circ - dash;
+
+  return (
+    <div className="card card--terra cd-card">
+      <div className="card-label card-label--terra">Counting down</div>
+      <div className="cd-inner">
+        <div style={{ flexShrink: 0 }}>
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <circle cx={svgCx} cy={svgCy} r={r} fill="none" stroke="#f7e3d0" strokeWidth="6" />
+            <circle
+              cx={svgCx} cy={svgCy} r={r} fill="none"
+              stroke={accentColor} strokeWidth="6"
+              strokeDasharray={`${dash} ${gap}`} strokeLinecap="round"
+              transform={`rotate(-90 ${svgCx} ${svgCy})`}
+              style={{ transition: "stroke-dasharray 1s cubic-bezier(0.25,0.1,0.25,1)" }}
+            />
+            <text x={svgCx} y={svgCy - 6} textAnchor="middle" fontFamily="Lora, serif" fontSize="28" fontWeight="600" fill="#1e1e1e">{days}</text>
+            <text x={svgCx} y={svgCy + 12} textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="11" fill="#9a9a9a">days</text>
+          </svg>
+        </div>
+        <div className="cd-info">
+          <div className="cd-event-name">{countdownLabel}</div>
+          <div className="cd-date-row">
+            <i className="lucide lucide-calendar cd-date-icon" />
+            <span className="cd-date-text">{formatted}</span>
+          </div>
+          <div className="cd-pill">
+            <i className="lucide lucide-plane cd-pill-icon" style={{ color: accentColor }} />
+            <span className="cd-pill-text" style={{ color: accentColor }}>
+              {days <= 0 ? "Today!" : days === 1 ? "Tomorrow" : `${days} days to go`}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Todo Card ──────────────────────────────────────────────────────────────
+const INITIAL_TODOS = [
+  { id: 1, text: "Book restaurant for Friday", done: false, who: "both" },
+  { id: 2, text: "Plan the weekend itinerary", done: false, who: "both" },
+  { id: 3, text: "Pick up photos from the shop", done: false, who: cfg => cfg.name2 },
+  { id: 4, text: "Send anniversary card", done: true, who: cfg => cfg.name1 },
+];
+
+function TodoCard({ cfg }) {
+  const { accentColor, name1, name2 } = cfg;
+  const storageKey = "couple-todos-v2";
+  const [todos, setTodos] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      return saved || INITIAL_TODOS.map(t => ({ ...t, who: typeof t.who === "function" ? t.who(cfg) : t.who }));
+    } catch {
+      return INITIAL_TODOS.map(t => ({ ...t, who: typeof t.who === "function" ? t.who(cfg) : t.who }));
+    }
+  });
+  const [input, setInput] = useState("");
+
+  useEffect(() => { try { localStorage.setItem(storageKey, JSON.stringify(todos)); } catch {} }, [todos]);
+
+  const toggle = id => setTodos(ts => ts.map(t => t.id === id ? { ...t, done: !t.done } : t));
+  const add = () => {
+    const text = input.trim();
+    if (!text) return;
+    setTodos(ts => [...ts, { id: Date.now(), text, done: false, who: "both" }]);
+    setInput("");
+  };
+  const remove = id => setTodos(ts => ts.filter(t => t.id !== id));
+
+  const pending = todos.filter(t => !t.done);
+  const done = todos.filter(t => t.done);
+
+  const whoColor = who => {
+    if (who === "both") return "#c8c8c8";
+    if (who === name1)  return accentColor;
+    return "#e8879a";
+  };
+
+  const TodoItem = ({ todo }) => (
+    <div className="todo-item">
+      <button className={`todo-check ${todo.done ? "checked" : ""}`} style={todo.done ? { borderColor: accentColor, background: accentColor } : { borderColor: "#c8c8c8" }} onClick={() => toggle(todo.id)}>
+        {todo.done && (
+          <svg width="12" height="12" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 6l3.5 3.5 5-5" />
+          </svg>
+        )}
+      </button>
+      <span className={`todo-text ${todo.done ? "done" : ""}`}>{todo.text}</span>
+      <div className="todo-meta">
+        <div className="who-badge" style={{ background: whoColor(todo.who) + "33", border: `1.5px solid ${whoColor(todo.who)}`, color: whoColor(todo.who) }}>
+          {todo.who === "both" ? "♡" : todo.who[0]}
+        </div>
+        <button className="todo-delete" onClick={() => remove(todo.id)}>
+          <i className="lucide lucide-x" />
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="card todo-card">
+      <div className="todo-header">
+        <div>
+          <div className="card-label">Shared list</div>
+          <div className="todo-title">Things to do</div>
+        </div>
+        <div className="todo-badge">{pending.length} left</div>
+      </div>
+      <div>{pending.map(t => <TodoItem key={t.id} todo={t} />)}</div>
+      {done.length > 0 && (
+        <div>
+          <div className="todo-section-label">Done</div>
+          <div>{done.map(t => <TodoItem key={t.id} todo={t} />)}</div>
+        </div>
+      )}
+      <div className="todo-add-row">
+        <div className="todo-input-wrap">
+          <i className="lucide lucide-plus" style={{ fontSize: 16, color: "var(--n-400)", flexShrink: 0 }} />
+          <input
+            className="todo-input"
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            onKeyDown={e => e.key === "Enter" && add()}
+            placeholder="Add something for us…"
+          />
+        </div>
+        {input.trim() && (
+          <button className="todo-add-btn" style={{ background: accentColor }} onClick={add}>
+            <i className="lucide lucide-arrow-up" style={{ fontSize: 16 }} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Restaurants ────────────────────────────────────────────────────────────
+const SPOTS = [
+  { name: "Zum Schiffchen", cuisine: "Traditional · Düsseldorf", note: "Oldest restaurant in the city", saved: true },
+  { name: "Brauerei im Füchschen", cuisine: "Altbier · Düsseldorf", note: "Classic Altstadt stop", saved: true },
+  { name: "Sushi Bar Nagaya", cuisine: "Japanese · Düsseldorf", note: "On the wish list", saved: false },
+  { name: "Table d'Amis", cuisine: "French · Düsseldorf", note: "Anniversary dinner idea", saved: false },
+];
+
+function RestaurantsScreen({ cfg }) {
+  const [spots, setSpots] = useState(SPOTS);
+  const toggleSave = i => setSpots(s => s.map((x, j) => j === i ? { ...x, saved: !x.saved } : x));
+  return (
+    <div className="restaurants-main">
+      <div className="restaurants-wrap">
+        <div className="rest-header">
+          <div className="card-label">Saved places</div>
+          <div className="rest-title">Our restaurants</div>
+        </div>
+        <div className="rest-list">
+          {spots.map((s, i) => (
+            <div key={i} className="rest-item">
+              <div className="rest-icon" style={{ background: i % 2 === 0 ? "var(--terra-50)" : "var(--rose-50)" }}>
+                <i className="lucide lucide-utensils" style={{ fontSize: 18, color: i % 2 === 0 ? "var(--terra-400)" : "var(--rose-300)" }} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div className="rest-name">{s.name}</div>
+                <div className="rest-cuisine">{s.cuisine}</div>
+                <div className="rest-note">"{s.note}"</div>
+              </div>
+              <i
+                className={`lucide lucide-bookmark${s.saved ? "-check" : ""}`}
+                style={{ fontSize: 18, color: s.saved ? cfg.accentColor : "var(--n-300)", cursor: "pointer" }}
+                onClick={() => toggleSave(i)}
+              />
+            </div>
+          ))}
+        </div>
+        <button className="rest-add-btn" style={{ color: cfg.accentColor, borderColor: "var(--terra-200)" }}>
+          <i className="lucide lucide-plus" style={{ fontSize: 16 }} />
+          Add a restaurant
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ─── Tweaks Panel ────────────────────────────────────────────────────────────
+function TweaksPanel({ cfg, onSave, onClose }) {
+  const [local, setLocal] = useState({ ...cfg });
+  const set = (k, v) => setLocal(l => ({ ...l, [k]: v }));
+  return (
+    <div className="tweaks-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+      <div className="tweaks-panel" style={{ position: "relative" }}>
+        <div className="tweaks-handle" />
+        <button className="tweaks-close" onClick={onClose}>
+          <i className="lucide lucide-x" style={{ fontSize: 14 }} />
+        </button>
+        <div className="tweaks-title">Customise</div>
+        {[
+          { key: "name1", label: "Partner 1 name" },
+          { key: "name2", label: "Partner 2 name" },
+          { key: "city1", label: "City 1" },
+          { key: "city2", label: "City 2" },
+          { key: "tz1", label: "Timezone 1 (e.g. Europe/Berlin)" },
+          { key: "tz2", label: "Timezone 2 (e.g. Europe/Kyiv)" },
+          { key: "countdownLabel", label: "Countdown event" },
+          { key: "countdownDate", label: "Countdown date", type: "date" },
+        ].map(f => (
+          <div key={f.key} className="tweaks-field">
+            <label className="tweaks-label">{f.label}</label>
+            <input type={f.type || "text"} value={local[f.key]} onChange={e => set(f.key, e.target.value)} className="tweaks-input" />
+          </div>
+        ))}
+        <div className="tweaks-field">
+          <label className="tweaks-label">Distance (km)</label>
+          <input type="range" min={0} max={20000} step={10} value={local.distanceMiles} onChange={e => set("distanceMiles", Number(e.target.value))} style={{ width: "100%", accentColor: local.accentColor }} />
+          <div style={{ fontSize: 12, color: "var(--n-400)", textAlign: "right", marginTop: 2 }}>{Math.round(local.distanceMiles * 1.609).toLocaleString()} km</div>
+        </div>
+        <div className="tweaks-field">
+          <label className="tweaks-label">Accent color</label>
+          <input type="color" value={local.accentColor} onChange={e => set("accentColor", e.target.value)} style={{ width: "100%", height: 36, borderRadius: 10, border: "none", cursor: "pointer" }} />
+        </div>
+        <div className="tweaks-btn-row">
+          <button className="tweaks-save-btn" style={{ background: local.accentColor }} onClick={() => onSave(local)}>Save changes</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Nav ────────────────────────────────────────────────────────────────────
+function TopNav({ active, onNav, onSettings }) {
+  const tabs = [
+    { id: "home", label: "Home" },
+    { id: "restaurants", label: "Restaurants" },
+  ];
+  return (
+    <nav className="nav">
+      <div className="nav-wordmark">ours</div>
+      <div className="nav-tabs">
+        {tabs.map(tab => (
+          <button key={tab.id} className={`nav-tab ${active === tab.id ? "active" : ""}`} onClick={() => onNav(tab.id)}>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <button className="settings-icon-btn" onClick={onSettings} title="Customise">
+        <i className="lucide lucide-settings-2" style={{ fontSize: 17 }} />
+      </button>
+    </nav>
+  );
+}
+
+// ─── App ────────────────────────────────────────────────────────────────────
+function App() {
+  const [tab, setTab] = useState("home");
+  const [cfg, setCfg] = useState(DEFAULTS);
+  const [showTweaks, setShowTweaks] = useState(false);
+
+  const saveCfg = next => {
+    setCfg(next);
+    document.documentElement.style.setProperty("--accent", next.accentColor);
+    setShowTweaks(false);
+  };
+
+  return (
+    <div className="app">
+      <TopNav active={tab} onNav={setTab} onSettings={() => setShowTweaks(true)} />
+
+      {tab === "home" && (
+        <main className="main">
+          <div className="greeting">
+            <div className="greeting-title">{getGreeting()}, you two.</div>
+            <div className="greeting-date">{formatDate()}</div>
+          </div>
+          <DistanceCard cfg={cfg} />
+          <CountdownCard cfg={cfg} />
+          <TodoCard cfg={cfg} />
+        </main>
+      )}
+
+      {tab === "restaurants" && <RestaurantsScreen cfg={cfg} />}
+
+      {showTweaks && <TweaksPanel cfg={cfg} onSave={saveCfg} onClose={() => setShowTweaks(false)} />}
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(React.createElement(App));
+</script>
+</body>
+</html>
